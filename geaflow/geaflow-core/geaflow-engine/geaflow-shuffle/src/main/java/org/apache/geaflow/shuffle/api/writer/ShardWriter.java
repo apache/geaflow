@@ -144,9 +144,9 @@ public abstract class ShardWriter<T, R> {
         BufferBuilder outBuffer = this.buffers[channel];
         for (T datum : data) {
             this.recordSerializer.serialize(datum, false, outBuffer);
-        }
-        if (outBuffer.getBufferSize() >= this.maxBufferSize) {
-            this.sendBuffer(channel, outBuffer, windowId);
+            if (outBuffer.getBufferSize() >= this.maxBufferSize) {
+                this.sendBuffer(channel, outBuffer, windowId);
+            }
         }
     }
 

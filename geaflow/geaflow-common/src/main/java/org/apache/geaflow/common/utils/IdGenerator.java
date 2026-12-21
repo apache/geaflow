@@ -19,6 +19,8 @@
 
 package org.apache.geaflow.common.utils;
 
+import java.util.concurrent.locks.LockSupport;
+
 /**
  * Twitter-like snowflake id generator.
  * Id is composed of:
@@ -71,21 +73,19 @@ public class IdGenerator {
         long timestamp = currentTimeMillis();
 
         if (timestamp < lastTimestamp) {
-            throw new RuntimeException(
-                String.format("Clock moved backwards. Refusing to generate id for %d milliseconds",
-                    lastTimestamp - timestamp));
+            // Keep wall-clock IDs unique by waiting for recovery rather than inventing time.
+            timestamp = tilNextMillis(lastTimestamp);
         }
 
+        long nextSequence = 0L;
         if (lastTimestamp == timestamp) {
-            sequence = (sequence + 1) & sequenceMask;
-            if (sequence == 0) {
-                // blocking till next millis second
+            nextSequence = (sequence + 1) & sequenceMask;
+            if (nextSequence == 0) {
                 timestamp = tilNextMillis(lastTimestamp);
             }
-        } else {
-            sequence = 0L;
         }
 
+        sequence = nextSequence;
         lastTimestamp = timestamp;
 
         return ((timestamp - START_EPOCH) << timestampLeftShift)
@@ -96,6 +96,10 @@ public class IdGenerator {
     protected long tilNextMillis(long lastTimestamp) {
         long timestamp = currentTimeMillis();
         while (timestamp <= lastTimestamp) {
+            if (Thread.currentThread().isInterrupted()) {
+                throw new IllegalStateException("Interrupted while waiting for ID clock recovery");
+            }
+            LockSupport.parkNanos(1000000L);
             timestamp = currentTimeMillis();
         }
         return timestamp;
