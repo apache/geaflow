@@ -34,6 +34,7 @@ import org.apache.geaflow.ai.retrieval.api.model.ExecutionMode;
 import org.apache.geaflow.ai.retrieval.api.model.RetrievalBudget;
 import org.apache.geaflow.ai.retrieval.api.model.RetrievalError;
 import org.apache.geaflow.ai.retrieval.api.model.RetrievalErrorCode;
+import org.apache.geaflow.ai.retrieval.api.model.RetrievalMode;
 import org.apache.geaflow.ai.retrieval.api.model.RetrievalRequest;
 import org.apache.geaflow.ai.retrieval.api.model.RetrievalResponse;
 import org.apache.geaflow.ai.retrieval.api.model.RetrievalTrace;
@@ -233,8 +234,8 @@ public final class RetrievalApiJson {
         trace.setTraceVersion(string(object, "traceVersion"));
         trace.setRequestId(optionalString(object, "requestId"));
         trace.setOriginalQuery(string(object, "originalQuery"));
-        trace.setSelectedMode(enumValue(object, "selectedMode",
-            org.apache.geaflow.ai.retrieval.api.model.RetrievalMode.class));
+        trace.setSelectedMode(enumValue(object, "selectedMode", RetrievalMode.class));
+        trace.setRequestedMode(optionalEnum(object, "requestedMode", RetrievalMode.class));
         trace.setExecutionMode(enumValue(object, "executionMode", ExecutionMode.class));
         if (object.has("exactRanking")) {
             if (!object.get("exactRanking").isJsonPrimitive()
@@ -273,6 +274,9 @@ public final class RetrievalApiJson {
         trace.setFusionVersion(optionalString(object, "fusionVersion"));
         trace.setPrimaryConstraint(optionalString(object, "primaryConstraint"));
         trace.setCascadeProbeScoreGap(optionalDouble(object, "cascadeProbeScoreGap", 0.0));
+        trace.setCascadeMinProbeScoreGap(optionalDouble(object, "cascadeMinProbeScoreGap", 0.0));
+        Integer minProbeEvidence = optionalInt(object, "cascadeMinProbeEvidence");
+        trace.setCascadeMinProbeEvidence(minProbeEvidence == null ? 0 : minProbeEvidence);
         trace.setCascadeDecision(optionalString(object, "cascadeDecision"));
         trace.setPolicyId(optionalString(object, "policyId"));
         trace.setPolicyVersion(optionalString(object, "policyVersion"));

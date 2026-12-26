@@ -123,6 +123,9 @@ public class RetrievalApiJsonTest {
 
         Assertions.assertEquals("week1-keyword-graph", request.getGraphName());
         Assertions.assertTrue(response.getEvidence().isEmpty());
+        Assertions.assertNull(response.getTrace().getRequestedMode());
+        Assertions.assertEquals(0.0, response.getTrace().getCascadeMinProbeScoreGap());
+        Assertions.assertEquals(0, response.getTrace().getCascadeMinProbeEvidence());
         Assertions.assertEquals(RetrievalErrorCode.INDEX_NOT_READY, error.getCode());
     }
 
@@ -173,6 +176,7 @@ public class RetrievalApiJsonTest {
         trace.setTraceVersion("v1");
         trace.setRequestId("req-1");
         trace.setOriginalQuery("confucius");
+        trace.setRequestedMode(RetrievalMode.FIXED_HYBRID);
         trace.setSelectedMode(RetrievalMode.HYBRID);
         trace.setExecutionMode(ExecutionMode.SEQUENTIAL);
         trace.setStages(Collections.singletonList(new TraceStage("keyword", "COMPLETED", null)));
@@ -234,6 +238,8 @@ public class RetrievalApiJsonTest {
         Assertions.assertNotNull(restored.getSources());
         Assertions.assertNotNull(restored.getDegradedChannels());
         Assertions.assertEquals("v1", restored.getTrace().getTraceVersion());
+        Assertions.assertEquals(RetrievalMode.FIXED_HYBRID, restored.getTrace().getRequestedMode());
+        Assertions.assertEquals(RetrievalMode.HYBRID, restored.getTrace().getSelectedMode());
         Assertions.assertEquals("delta-digest", restored.getTrace().getDeltaDigest());
         Assertions.assertEquals("stats-v1", restored.getTrace().getStatisticsVersion());
         Assertions.assertEquals(3, restored.getTrace().getUniqueVertices());

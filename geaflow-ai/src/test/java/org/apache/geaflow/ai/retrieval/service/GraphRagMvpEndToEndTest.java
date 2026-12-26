@@ -213,6 +213,10 @@ class GraphRagMvpEndToEndTest {
         assertEquals("RUN_GRAPH", restored.getTrace().getCascadeDecision());
         assertEquals(response.getTrace().getCascadeProbeScoreGap(),
             restored.getTrace().getCascadeProbeScoreGap(), 1.0e-12);
+        assertEquals(response.getTrace().getCascadeMinProbeScoreGap(),
+            restored.getTrace().getCascadeMinProbeScoreGap(), 1.0e-12);
+        assertEquals(response.getTrace().getCascadeMinProbeEvidence(),
+            restored.getTrace().getCascadeMinProbeEvidence());
     }
 
     @Test
