@@ -10,7 +10,7 @@ GeaFlow is an Apache project. We follow the [Apache Way](https://www.apache.org/
 See [ROLES.md](community/ROLES.md) for detailed descriptions of project roles and how to progress.
 
 - **Users:** Use the project, report issues, and provide feedback.
-- **Contributors:** Submit code, documentation, or suggestions. Participate in discussions and reviews. See [CONTRIBUTING.md](community/CONTRIBUTING.md).
+- **Contributors:** Submit code, documentation, or suggestions. Participate in discussions and reviews. See [CONTRIBUTING.md](CONTRIBUTING.md).
 - **Committers:** Review and merge contributions, maintain code quality, and help guide the project.
 - **PMC (Project Management Committee):** Provide overall project direction, approve releases, and ensure the project follows ASF rules.
 
